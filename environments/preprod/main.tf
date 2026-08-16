@@ -7,6 +7,6 @@ module "resource_group" {
 module "storage_account" {
   source          = "../../modules/azurerm_storage_account"
   storage_account = var.stg
-  depends_on = [ module.resource_group ]
+  depends_on      = [module.resource_group]
 }
 
