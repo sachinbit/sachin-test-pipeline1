@@ -3,8 +3,12 @@ rgs = {
     name     = "reg-preprod"
     location = "East US"
   }
-}
 
+  rg2 = {
+    name     = "reg-aksh"
+    location = "East US"
+  }
+}
 stg = {
   stg1 = {
     name                     = "stgpreprod19890"
