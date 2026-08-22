@@ -34,7 +34,7 @@ jobs:
             --password "Agz8Q~PQgKhDxSp5o4RiqmhLdGbFO4LOdSuvVdeH" \
             --tenant "64afc091-f886-483d-a737-99f0da3d98bf"
 
-      # 4. Select Azure Subscription
+      ## 4. Select Azure Subscription
       - name: Set Azure Subscription
         run: |
           az account set \
