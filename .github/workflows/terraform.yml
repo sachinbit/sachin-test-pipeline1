@@ -17,15 +17,12 @@ jobs:
 
     steps:
 
-      # 1. Checkout source code
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      # 2. Setup Terraform
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
 
-      # 3. Login to Azure using Service Principal
       - name: Azure CLI Login
         run: |
           az login \
@@ -34,37 +31,28 @@ jobs:
             --password "Agz8Q~PQgKhDxSp5o4RiqmhLdGbFO4LOdSuvVdeH" \
             --tenant "64afc091-f886-483d-a737-99f0da3d98bf"
 
-      ## 4. Select Azure Subscription
-      - name: Set Azure Subscription
-        run: |
           az account set \
             --subscription "ee3926e1-167f-413f-8e1d-88e56fabc2be"
 
-      # 5. Verify Azure Login
-      - name: Azure Account
+      - name: Verify Azure Login
         run: |
           az account show
 
-      # 6. Terraform Init
       - name: Terraform Init
         run: terraform init
 
-      # 7. Terraform Plan - Feature Branch
       - name: Terraform Plan - Feature Branch
         if: startsWith(github.ref, 'refs/heads/feature/')
         run: terraform plan
 
-      # 8. Terraform Format - Main
       - name: Terraform Format - Main
         if: github.ref == 'refs/heads/main'
         run: terraform fmt -check
 
-      # 9. Terraform Validate - Main
       - name: Terraform Validate - Main
         if: github.ref == 'refs/heads/main'
         run: terraform validate
 
-      # 10. Terraform Plan - Main
       - name: Terraform Plan - Main
         if: github.ref == 'refs/heads/main'
         run: terraform plan
